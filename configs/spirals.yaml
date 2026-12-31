@@ -1,0 +1,16 @@
+# Intertwined Spirals benchmark configuration
+experiment_name: spirals
+seed: 42
+device: auto
+
+data:
+  dataset: spirals
+  n_samples: 3000
+  noise: 0.05
+
+training:
+  epochs: 800
+  warmup_epochs: 20
+  lambda_validity_grid: [1.0]
+  lambda_cost_grid: [0.2, 0.4, 0.6]
+  lambda_nod_grid: [0.0, 0.1, 0.3]

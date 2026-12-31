@@ -1,0 +1,16 @@
+# Concentric Circles benchmark configuration
+experiment_name: circles
+seed: 42
+device: auto
+
+data:
+  dataset: circles
+  n_samples: 3000
+  noise: 0.05
+
+training:
+  epochs: 300
+  warmup_epochs: 15
+  lambda_validity_grid: [1.0]
+  lambda_cost_grid: [0.2, 0.4]
+  lambda_nod_grid: [0.0, 0.1, 0.3]

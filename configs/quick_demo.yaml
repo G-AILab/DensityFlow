@@ -1,0 +1,43 @@
+# Fast demo configuration for quick local verification (~1-2 minutes on CPU)
+experiment_name: quick_demo
+seed: 42
+device: auto
+
+data:
+  dataset: moons
+  n_samples: 1500
+  noise: 0.05
+  test_size: 0.2
+  val_size: 0.2
+
+baselines:
+  models: [kNN, MLP, CatBoost, RandomForest, XGBoost, SVM, TabNet]
+  cv: 3
+  n_jobs: 4
+  catboost_iterations: 200
+  catboost_early_stopping_rounds: 30
+  tabnet_max_epochs: 120
+  tabnet_patience: 25
+
+training:
+  epochs: 60
+  batch_size: 64
+  warmup_epochs: 5
+  lambda_validity_grid: [1.0]
+  lambda_cost_grid: [0.2]
+  lambda_nod_grid: [0.1]
+  val_interval: 5
+  log_interval: 10
+
+finetune:
+  enabled: true
+  epochs: 10
+  inner_iter: 3
+  query_batch_size: 8
+  batches_per_epoch: 3
+
+evaluation:
+  s_steps: 50
+  inference_samples: 15
+  max_eval_points: 150
+  adversarial_points: 50

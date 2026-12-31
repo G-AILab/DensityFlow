@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "densityflow"
+version = "0.1.0"
+description = "Density-Guided Continuous Flow for Robust Counterfactual Explanations under Model Multiplicity (ICML 2026)"
+readme = "readme.md"
+requires-python = ">=3.9"
+authors = [
+    { name = "G-AILab" },
+]
+keywords = [
+    "counterfactual-explanations",
+    "model-multiplicity",
+    "neural-ode",
+    "noise-contrastive-estimation",
+    "explainable-ai",
+    "tabular-data",
+]
+dependencies = [
+    "torch>=2.1.0",
+    "torchdiffeq>=0.2.4",
+    "numpy>=1.24.0",
+    "scikit-learn>=1.3.0",
+    "xgboost>=2.0.0",
+    "catboost>=1.2.0",
+    "pytorch-tabnet>=4.1.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.4.0",
+]
+
+[project.scripts]
+densityflow = "densityflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

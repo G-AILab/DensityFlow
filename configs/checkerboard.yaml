@@ -1,0 +1,16 @@
+# Checkerboard benchmark configuration
+experiment_name: checkerboard
+seed: 42
+device: auto
+
+data:
+  dataset: checkerboard
+  n_samples: 3000
+  noise: 0.08
+
+training:
+  epochs: 400
+  warmup_epochs: 15
+  lambda_validity_grid: [1.0]
+  lambda_cost_grid: [0.2, 0.4]
+  lambda_nod_grid: [0.0, 0.1, 0.3]
